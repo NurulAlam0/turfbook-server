@@ -2,9 +2,9 @@
 
 Backend API for **TurfBook BD**, an hourly football turf booking platform for Chattogram & Dhaka. Players browse turfs, book an hourly slot, pay online (Stripe sandbox), and the turf owner approves the booking. An admin manages users, bookings and payments.
 
-- **Live API:** _add Render URL after deploy_ (e.g. `https://turfbook-server.onrender.com`)
-- **Live client:** _add Vercel URL after deploy_
-- **Client repo:** _add GitHub link_
+- **Live API:** deployed on Vercel (serverless, `api/index.js`)
+- **Live client:** https://turfbook-client-self.vercel.app
+- **Client repo:** https://github.com/NurulAlam0/turfbook-client
 
 ## Roles
 
@@ -30,7 +30,7 @@ Node.js, Express, MongoDB + Mongoose, JWT, bcryptjs, zod, Stripe, google-auth-li
 
 ## Design decision: where the JWT is stored, and why
 
-The JWT is stored in an **httpOnly cookie**, not in `localStorage`. JavaScript on the page cannot read an httpOnly cookie, so even if an XSS bug existed, an attacker could not steal the token. The trade-off is CORS/cookie configuration: the API allows only the exact `CLIENT_URL` origin with `credentials: true`, and in production the cookie uses `SameSite=None; Secure` because client (Vercel) and server (Render) are different domains. Locally it uses `SameSite=Lax`. The frontend restores the session on reload by calling `GET /api/auth/me`.
+The JWT is stored in an **httpOnly cookie**, not in `localStorage`. JavaScript on the page cannot read an httpOnly cookie, so even if an XSS bug existed, an attacker could not steal the token. The trade-off is CORS/cookie configuration: the API allows only the exact `CLIENT_URL` origin with `credentials: true`, and in production the cookie uses `SameSite=None; Secure` because client and server are different Vercel domains. Locally it uses `SameSite=Lax`. The frontend restores the session on reload by calling `GET /api/auth/me`.
 
 ## Local run
 

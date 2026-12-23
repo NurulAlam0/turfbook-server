@@ -1,6 +1,8 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
+const connectDB = require("./db");
 
 const app = express();
 
@@ -16,6 +18,19 @@ app.use(cookieParser());
 
 app.get("/", (req, res) => res.json({ message: "TurfBook BD API is running" }));
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
+
+// On Vercel there is no long-running server to connect at boot, so each
+// API request first makes sure MongoDB is connected (cached, see db.js).
+// Locally src/index.js already connected, so this returns immediately.
+app.use("/api", async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error(err.message);
+    res.status(503).json({ message: "Database connection failed" });
+  }
+});
 
 app.use("/api/auth", require("./routes/auth"));
 app.use("/api/turfs", require("./routes/turfs"));
