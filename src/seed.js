@@ -20,8 +20,9 @@ const TURFS = [
   { name: "Bashundhara Champions Turf", city: "Dhaka", area: "Bashundhara", address: "Block C, Bashundhara R/A, Dhaka", surface: "natural", pricePerHour: 2200, rating: 4.9, description: "Tournament-grade natural ground with gallery seating.", imageUrl: img("photo-1560272564-c83b66b1ad12") },
 ];
 
-async function seed() {
-  await mongoose.connect(process.env.MONGODB_URI);
+// Shared by the CLI (npm run seed) and the one-time setup route, so the
+// live database can be seeded once after deploy without sharing secrets.
+async function seedDemoData() {
   const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10);
 
   const demoUsers = [
@@ -41,9 +42,19 @@ async function seed() {
   await Turf.deleteMany({ owner: users.owner._id });
   await Turf.insertMany(TURFS.map((t) => ({ ...t, owner: users.owner._id })));
 
+  return { users: demoUsers.map((u) => u.email), turfs: TURFS.length };
+}
+
+async function seed() {
+  await mongoose.connect(process.env.MONGODB_URI);
+  const result = await seedDemoData();
   console.log("Seed done. Demo logins (password for all: " + DEMO_PASSWORD + ")");
-  demoUsers.forEach((u) => console.log(` - ${u.role}: ${u.email}`));
+  result.users.forEach((email) => console.log(` - ${email}`));
   await mongoose.disconnect();
 }
 
-seed().catch((err) => { console.error(err); process.exit(1); });
+if (require.main === module) {
+  seed().catch((err) => { console.error(err); process.exit(1); });
+}
+
+module.exports = { seedDemoData };

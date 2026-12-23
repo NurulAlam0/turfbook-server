@@ -38,6 +38,7 @@ app.use("/api/bookings", require("./routes/bookings"));
 app.use("/api/payments", require("./routes/payments"));
 app.use("/api/admin", require("./routes/admin"));
 app.use("/api/dashboard", require("./routes/dashboard"));
+app.use("/api/setup", require("./routes/setup"));
 
 // Central error handler: async route errors land here instead of crashing.
 app.use((err, req, res, next) => {
