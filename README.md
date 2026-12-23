@@ -58,9 +58,9 @@ See `.env.example`: `PORT`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL`, `STRIPE_S
 | Owner | `owner@turfbook.bd` | `TurfBook@123` |
 | Player | `player@turfbook.bd` | `TurfBook@123` |
 
-## Deploy (Render)
+## Deploy (Vercel)
 
-Build command: `npm install` · Start command: `npm start`. Set all env vars above (`NODE_ENV=production`, `CLIENT_URL` = your Vercel URL). Then run the seed once against the live DB: `MONGODB_URI=<atlas-uri> npm run seed` from your machine.
+The Express app runs as a Vercel serverless function (`api/index.js` exports the app, `vercel.json` rewrites all routes to it, and the MongoDB connection is cached across invocations in `src/db.js`). Import the repo in Vercel, set all env vars above (`NODE_ENV=production`, `CLIENT_URL` = your client URL), and deploy. Seed the live DB once with `MONGODB_URI=<atlas-uri> npm run seed` from your machine, or call the one-time `POST /api/setup/seed-demo` route while the demo admin does not exist yet.
 
 ## Main API routes
 
