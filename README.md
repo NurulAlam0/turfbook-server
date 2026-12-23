@@ -2,7 +2,7 @@
 
 Backend API for **TurfBook BD**, an hourly football turf booking platform for Chattogram & Dhaka. Players browse turfs, book an hourly slot, pay online (Stripe sandbox), and the turf owner approves the booking. An admin manages users, bookings and payments.
 
-- **Live API:** deployed on Vercel (serverless, `api/index.js`)
+- **Live API:** https://turfbook-server-theta.vercel.app (serverless Express on Vercel, `api/index.js`)
 - **Live client:** https://turfbook-client-self.vercel.app
 - **Client repo:** https://github.com/NurulAlam0/turfbook-client
 
